@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 function Navbar() {
   return (
     <>
-      <header className="bg-[#151925] py-4 px-6 flex justify-between items-center">
+      <header className="bg-[#151925] py-4 px-6 flex justify-between items-center sticky top-0 z-10">
         {/* Brand and Navigation Bar */}
         <div className="flex gap-15 items-center">
           <div className="flex gap-3 items-center">

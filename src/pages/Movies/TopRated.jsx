@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import MoviesSection from "../../components/MoviesSection/MoviesSection";
 import { fetchMovies } from "../../services/movieApi";
 
-function Movies() {
+function TopRated() {
   const [topRatedMovies, setTopRatedMovies] = useState([]);
   const [topRatedLoading, setTopRatedLoading] = useState(true);
   const [topRatedError, setTopRatedError] = useState("");
@@ -26,4 +26,4 @@ function Movies() {
   );
 }
 
-export default Movies;
+export default TopRated;

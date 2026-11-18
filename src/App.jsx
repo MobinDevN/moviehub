@@ -5,7 +5,7 @@ import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home/Home";
 import About from "./pages/About/About";
 import Movies from "./pages/Movies/Movies";
-import TopRatedMovies from "./pages/Movies/top-rated";
+import TopRatedMovies from "./pages/Movies/TopRated";
 import Movie from "./pages/Movie/Movie";
 import NotFound from "./pages/NotFound/NotFound";
 

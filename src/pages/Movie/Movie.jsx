@@ -9,13 +9,18 @@ function Movie() {
   const [movie, setMovie] = useState(null);
   const [notFound, setNotFound] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [movieError, setMovieError] = useState("");
   const [cast, setCast] = useState([]);
   const [trailer, setTrailer] = useState(null);
 
   useEffect(() => {
     setLoading(true);
     setNotFound(false);
+    setMovieError("");
     setMovie(null);
+    setMovie(null);
+    setCast([]);
+    setTrailer(null);
 
     fetch(`https://api.themoviedb.org/3/movie/${id}`, {
       headers: {
@@ -31,8 +36,8 @@ function Movie() {
         }
         setLoading(false);
       })
-      .catch(() => {
-        setNotFound(true);
+      .catch((err) => {
+        setMovieError(err.message || "Something went wrong");
         setLoading(false);
       });
 
@@ -52,7 +57,7 @@ function Movie() {
       .then((res) => res.json())
       .then((data) => {
         const officialTrailer = data.results?.find(
-          (v) => v.type === "Trailer" && v.site === "YouTube"
+          (v) => v.type === "Trailer" && v.site === "YouTube",
         );
         setTrailer(officialTrailer || data.results?.[0]);
       });
@@ -62,6 +67,14 @@ function Movie() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#0B0F19] text-white">
         Loading...
+      </div>
+    );
+  }
+
+  if (movieError) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#0B0F19] text-white">
+        <p className="text-red-500 text-lg">Failed to load: {movieError}</p>
       </div>
     );
   }
