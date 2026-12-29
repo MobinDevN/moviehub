@@ -2,6 +2,8 @@
 
 A modern movie discovery web application built with **React**, **Tailwind CSS**, and the **TMDB API**. Browse popular and top-rated movies, search titles in real time, explore cast and trailers, and save your favorites locally.
 
+**Live Demo:** [https://moviehubtm.netlify.app/](https://moviehubtm.netlify.app/)
+
 ## Features
 
 - **Home Showcase:** Featured hero banner along with Popular and Top Rated movie sections.
