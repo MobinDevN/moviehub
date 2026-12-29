@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 function Hero() {
   return (
-    <div className="relative w-full h-[600px] rounded-2xl overflow-hidden">
+    <div className="relative w-full h-150 rounded-2xl overflow-hidden">
       {/* Poster */}
       <img
         src="https://image.tmdb.org/t/p/original/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg"
@@ -35,14 +35,17 @@ function Hero() {
         <div className="mt-3 flex gap-2">
           <Link
             to="/movies"
-            className="bg-[#8B5CF6] py-3 px-5 rounded-2xl text-white cursor-pointer"
+            className="bg-[#8B5CF6] hover:bg-[#7438ff] py-3 px-5 rounded-2xl text-white cursor-pointer transition-all duration-400"
           >
             Explore Movies
           </Link>
 
-          <button className="bg-transparent border-[#949BAD] border-1 py-3 px-5 rounded-2xl text-white cursor-pointer">
+          <Link
+            to="/favorites"
+            className="bg-transparent border-[#949BAD] border py-3 px-5 rounded-2xl text-white cursor-pointer hover:bg-white hover:text-black transition-all duration-400"
+          >
             View Favorites
-          </button>
+          </Link>
         </div>
       </div>
     </div>

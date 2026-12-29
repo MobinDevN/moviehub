@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import NotFound from "../NotFound/NotFound";
+import { movieDetail } from "../../services/movieApi";
 
 function Movie() {
   const { id } = useParams();
-  const API_KEY = import.meta.env.VITE_TMDB_TOKEN;
+  return <MovieDetails key={id} id={id} />;
+}
 
+function MovieDetails({ id }) {
   const [movie, setMovie] = useState(null);
   const [notFound, setNotFound] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -14,53 +17,33 @@ function Movie() {
   const [trailer, setTrailer] = useState(null);
 
   useEffect(() => {
-    setLoading(true);
-    setNotFound(false);
-    setMovieError("");
-    setMovie(null);
-    setMovie(null);
-    setCast([]);
-    setTrailer(null);
-
-    fetch(`https://api.themoviedb.org/3/movie/${id}`, {
-      headers: {
-        Authorization: `Bearer ${API_KEY}`,
-      },
-    })
-      .then((res) => res.json())
+    movieDetail(`/movie/${id}`)
       .then((data) => {
         if (data.success === false || data.status_code === 34) {
           setNotFound(true);
         } else {
           setMovie(data);
         }
-        setLoading(false);
       })
       .catch((err) => {
-        setMovieError(err.message || "Something went wrong");
-        setLoading(false);
-      });
+        if (err.status === 404) {
+          setNotFound(true);
+        } else {
+          setMovieError(err.message || "Something went wrong");
+        }
+      })
+      .finally(() => setLoading(false));
 
-    fetch(`https://api.themoviedb.org/3/movie/${id}/credits`, {
-      headers: {
-        Authorization: `Bearer ${API_KEY}`,
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => setCast(data.cast?.slice(0, 12) || []));
+    movieDetail(`/movie/${id}/credits`).then((data) =>
+      setCast(data.cast?.slice(0, 12) || []),
+    );
 
-    fetch(`https://api.themoviedb.org/3/movie/${id}/videos`, {
-      headers: {
-        Authorization: `Bearer ${API_KEY}`,
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        const officialTrailer = data.results?.find(
-          (v) => v.type === "Trailer" && v.site === "YouTube",
-        );
-        setTrailer(officialTrailer || data.results?.[0]);
-      });
+    movieDetail(`/movie/${id}/videos`).then((data) => {
+      const officialTrailer = data.results?.find(
+        (v) => v.type === "Trailer" && v.site === "YouTube",
+      );
+      setTrailer(officialTrailer || data.results?.[0]);
+    });
   }, [id]);
 
   if (loading) {
@@ -117,11 +100,11 @@ function Movie() {
         </div>
       )}
 
-      <div className="container mx-auto px-4 md:px-8 -mt-32 md:-mt-48 relative z-10 pb-16">
+      <div className="container mx-auto px-4 md:px-8 -mt-32 md:-mt-48 relative z-10 pb-4">
         <div className="flex flex-col md:flex-row gap-8">
           <div className="flex-shrink-0 mx-auto md:mx-0">
             <img
-              src={posterUrl}
+              src={posterUrl ? posterUrl : "/images/movies/movieposter.jpg"}
               alt={movie.title}
               className="w-48 md:w-72 rounded-xl shadow-2xl"
             />
@@ -290,10 +273,10 @@ function Movie() {
                       src={
                         person.profile_path
                           ? `https://image.tmdb.org/t/p/w342${person.profile_path}`
-                          : "https://via.placeholder.com/342x513?text=No+Image"
+                          : "/images/noimage.png"
                       }
                       alt={person.name}
-                      className="w-full aspect-[2/3] object-cover transition-all duration-300 grayscale group-hover:grayscale-0 brightness-75 group-hover:brightness-100 scale-100 group-hover:scale-105"
+                      className="w-full aspect-2/3 object-cover transition-all duration-300 grayscale group-hover:grayscale-0 brightness-75 group-hover:brightness-100 scale-100 group-hover:scale-105"
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">

@@ -2,8 +2,6 @@ import React, { useEffect, useState } from "react";
 import { fetchMovies } from "../../services/movieApi";
 import Hero from "../../components/Hero/Hero";
 import MoviesSectionHome from "../../components/MoviesSectionHome/MoviesSectionHome";
-import { Routes, Route } from "react-router-dom";
-import Movies from "../Movies/Movies";
 
 function Home() {
   const [popularLoading, setPopularLoading] = useState(true);

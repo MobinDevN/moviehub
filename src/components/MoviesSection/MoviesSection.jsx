@@ -1,6 +1,4 @@
-import React from "react";
 import MovieCard from "../MovieCard/MovieCard";
-import { Link } from "react-router-dom";
 
 function MoviesSection({ movies, title, error, loading }) {
   return (

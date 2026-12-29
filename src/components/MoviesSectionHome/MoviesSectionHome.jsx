@@ -6,8 +6,8 @@ function MoviesSectionHome({ movies, title, error, loading , linkTo}) {
   return (
     <>
       <div className="mt-10">
-        <div className="flex justify-between">
-          <h2 className="text-xl text-[#F8FAFC] font-bold"> {title} </h2>
+        <div className="flex justify-between items-center">
+          <h2 className="text-2xl md:text-3xl text-[#F8FAFC] font-bold"> {title} </h2>
 
           <Link to={linkTo} className="text-[#22D3EE] flex gap-2 items-center">
             View all
